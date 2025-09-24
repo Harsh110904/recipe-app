@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Optional: put any custom CSS below. Avoid overriding anchor colors globally
+   so Tailwind classes like `text-white` / `text-pink-300` take effect. */
