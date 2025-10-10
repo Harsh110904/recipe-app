@@ -7,13 +7,13 @@ const Nav = () => {
       <NavLink className={(e)=>e.isActive ? "text-red-300" : ""} to="/">
         Home
       </NavLink>
-      <NavLink className={(e)=>e.isActive ? "text-red-300" : "" } to="/recipes">
+      <NavLink className={({isActive}) => isActive ? "text-red-300" : ""} to="/recipes">
         Recipes
       </NavLink>
-      <NavLink className={(e)=>e.isActive ? "text-red-300" : ""} to="/about">
+      <NavLink className={({isActive}) => isActive ? "text-red-300" : ""} to="/about">
         About
       </NavLink>
-      <NavLink className={ `px-4 py-2 bg-gray-900 rounded ${(e)=>e.isActive ? "text-red-300" : ""}` } to="/create-recipe">
+      <NavLink className={({isActive}) => `px-4 py-2 bg-gray-900 rounded ${isActive ? 'text-red-300' : ''}`} to="/create-recipe">
         Create Recipe 
       </NavLink>
 
