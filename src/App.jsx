@@ -4,9 +4,11 @@ import Mainroutes from './routes/Mainroutes'
 
 const App = () => {
   return (
-    <div className='py-10 px-[10%] w-screen h-screen bg-gray-800 text-white font-thin '>
+    <div className='w-screen h-dvh bg-black text-white font-thin overflow-hidden flex flex-col'>
       <Nav />
-      <Mainroutes />
+      <div className='flex-1 min-h-0 px-[10%] py-5'>
+        <Mainroutes />
+      </div>
     </div>
   )
 }

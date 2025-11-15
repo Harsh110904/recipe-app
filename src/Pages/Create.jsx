@@ -1,17 +1,21 @@
 import { nanoid } from 'nanoid'
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import { recipecontext } from '../context/RecipeContext'
 
 const Create = () => {
+  const Navigate=useNavigate()
     const{data, setdata}= useContext(recipecontext)
     const{register, handleSubmit, reset} = useForm()
     const submitHandler=(recipe)=>{
         recipe.id= nanoid()
        console.log(recipe)
        setdata([...data, recipe])
-    
+       toast.success("New recipe created!")
        reset()
+       Navigate("/recipes")
     }
   return (
   <form onSubmit={handleSubmit(submitHandler)}>
@@ -40,11 +44,17 @@ const Create = () => {
        type="text"
        placeholder='Recipe Title'
        />
+       <input
+       className='mb-5 border-b outline-none p-1 block' {...register("chef")}
+       type="text"
+       placeholder='Chef Name'
+       />
 
 <select
        className=' border-b outline-none p-1 block' {...register("category")} >
-        <option value="cat-1">Category 1</option>
-        <option value="cat-2">Category 2</option>
+        <option value="breakfast">Breakfast</option>
+         <option value="lunch">Lunch</option>
+        <option value="dinner">Dinner</option>
         </select>
 
       <button className='mt-5 block bg-gray-900 px-4 py-2 rounded '>Save Recipe</button>
